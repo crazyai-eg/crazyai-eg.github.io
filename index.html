@@ -77,12 +77,12 @@ html[dir=ltr] .hero::before{transform:scaleX(-1)}
 .ghost:hover{border-color:var(--lime);color:var(--lime)}
 .trust{display:flex;gap:18px;flex-wrap:wrap;margin-top:26px;color:var(--mute);font-size:14px}
 .trust span::before{content:"✓";color:var(--lime);font-weight:900;margin-inline-end:6px}
-.hero-img{position:relative;aspect-ratio:1.25;display:grid;place-items:center}
+.hero-img{position:relative;aspect-ratio:1.25;display:grid;place-items:center;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
 .hero-img .ring{position:absolute;width:78%;aspect-ratio:1;border-radius:50%;border:1px solid rgba(183,240,0,.25);animation:spin 18s linear infinite}
 .hero-img .ring::after{content:"";position:absolute;top:-5px;left:50%;width:10px;height:10px;border-radius:50%;background:var(--lime);box-shadow:0 0 20px var(--lime)}
 .hero-img .ring.r2{width:58%;animation-duration:12s;animation-direction:reverse;border-color:rgba(255,255,255,.08)}
 @keyframes spin{to{transform:rotate(360deg)}}
-#heroG{position:relative;width:100%;filter:drop-shadow(0 40px 50px rgba(0,0,0,.8)) drop-shadow(0 0 40px rgba(183,240,0,.12));will-change:transform;transition:transform .15s linear}
+#heroG{position:relative;width:100%;filter:drop-shadow(0 40px 50px rgba(0,0,0,.8)) drop-shadow(0 0 40px rgba(183,240,0,.12));will-change:transform}
 .floaty{animation:float 6s ease-in-out infinite;width:100%}
 @keyframes float{50%{transform:translateY(-14px)}}
 .scrollhint{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);color:var(--mute);font-size:13px;display:flex;flex-direction:column;align-items:center;gap:6px}
@@ -125,12 +125,17 @@ html[dir=ltr] .hero::before{transform:scaleX(-1)}
 .bar i{flex:1;height:3px;border-radius:2px;background:var(--line);overflow:hidden;position:relative}
 .bar i b{position:absolute;inset:0;background:var(--lime);transform-origin:right;transform:scaleX(0)}
 html[dir=ltr] .bar i b{transform-origin:left}
-.gl{position:absolute;left:50%;top:50%;width:min(58vw,760px);aspect-ratio:1.33;translate:-50% -50%;will-change:transform;pointer-events:none}
-.gl img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;filter:drop-shadow(0 40px 50px rgba(0,0,0,.85))}
-.gl img.on{opacity:1}
+.stage{perspective:1600px}
+.gl{position:absolute;left:50%;top:50%;width:min(60vw,800px);aspect-ratio:1.754;translate:-50% -50%;will-change:transform;pointer-events:none;transform-style:preserve-3d}
+.gl img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;filter:drop-shadow(0 50px 45px rgba(0,0,0,.85));will-change:opacity,transform,filter}
+.shadow{position:absolute;left:50%;top:50%;width:min(46vw,620px);height:60px;translate:-50% 0;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.75),transparent);filter:blur(6px);pointer-events:none;will-change:transform,opacity}
+.sweep{position:absolute;inset:0;pointer-events:none;opacity:0;background:linear-gradient(100deg,transparent 40%,rgba(255,255,255,.22) 50%,transparent 60%);background-size:250% 100%;mix-blend-mode:screen;-webkit-mask:var(--lm) center/contain no-repeat;mask:var(--lm) center/contain no-repeat}
 .panels{position:relative;max-width:1240px;margin:0 auto;width:100%;padding:0 20px;height:100%}
-.pn{position:absolute;top:50%;width:min(40%,460px);translate:0 -50%;opacity:0;transition:opacity .45s,transform .45s;transform:translateY(30px);pointer-events:none}
-.pn.on{opacity:1;transform:none;pointer-events:auto}
+.pn{position:absolute;top:50%;width:min(38%,460px);translate:0 -50%;pointer-events:none}
+.pn>*{opacity:0;transform:translateY(26px);filter:blur(6px);transition:opacity .5s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1),filter .5s}
+.pn.on{pointer-events:auto}
+.pn.on>*{opacity:1;transform:none;filter:none}
+.pn.on>*:nth-child(2){transition-delay:.06s}.pn.on>*:nth-child(3){transition-delay:.12s}.pn.on>*:nth-child(4){transition-delay:.18s}
 .pn.s{inset-inline-start:20px}.pn.e{inset-inline-end:20px}.pn.L{left:20px;right:auto}
 .pn .k{color:var(--lime);font-weight:800;font-size:15px;margin-bottom:10px;display:block}
 .pn h2{font-size:clamp(30px,3.6vw,48px);font-weight:900;margin-bottom:14px}
@@ -142,11 +147,16 @@ html[dir=ltr] .bar i b{transform-origin:left}
 .dots span{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mute);font-weight:700}
 .dots span i{width:22px;height:22px;border-radius:50%;border:2px solid var(--line)}
 .dots span.on{color:var(--ink)}.dots span.on i{border-color:var(--lime);box-shadow:0 0 0 3px rgba(183,240,0,.25)}
-.hotspot{position:absolute;left:calc(6% - 23px);top:calc(29% - 23px);z-index:5;width:46px;height:46px;border-radius:50%;border:2px solid var(--lime);opacity:0;transition:opacity .4s;box-shadow:0 0 0 0 rgba(183,240,0,.6);animation:ping 1.6s infinite}
-@keyframes ping{70%{box-shadow:0 0 0 22px rgba(183,240,0,0)}100%{box-shadow:0 0 0 0 rgba(183,240,0,0)}}
+.hotspot{position:absolute;left:4.33%;top:13.3%;z-index:5;width:7%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;border:2px solid var(--lime);opacity:0;transition:opacity .5s;box-shadow:0 0 0 0 rgba(183,240,0,.6);animation:ping 1.8s infinite}
+.hotspot::after{content:"8MP";position:absolute;left:50%;bottom:calc(100% + 10px);translate:-50% 0;background:var(--lime);color:#0a0d02;font:900 12px Cairo,sans-serif;padding:2px 8px;border-radius:999px;white-space:nowrap}
+@keyframes ping{70%{box-shadow:0 0 0 16px rgba(183,240,0,0)}100%{box-shadow:0 0 0 0 rgba(183,240,0,0)}}
 @media(max-width:860px){
- .gl{width:min(96vw,560px);top:32%}
- .pn{width:auto;inset-inline:20px!important;top:auto;bottom:6vh;translate:none;text-align:center;background:linear-gradient(transparent,var(--bg) 18%);padding-top:30px}
+ .gl{width:min(94vw,560px);top:33%}
+ .shadow{top:33%;width:70vw}
+ .pn{width:auto;inset-inline:20px!important;top:auto;bottom:calc(76px + 3vh);translate:none;text-align:center;padding-top:30px}
+ .pn.on{z-index:4}
+ .stage::after{content:"";position:absolute;inset:auto 0 0;height:52%;background:linear-gradient(transparent,var(--bg) 30%);pointer-events:none;z-index:1}
+ .panels{z-index:2}
  .pn h2{font-size:28px;margin-bottom:8px}.pn p{font-size:15px;margin-bottom:10px}
  .pn ul{grid-template-columns:1fr 1fr;gap:6px;font-size:14px;text-align:start}
  .dots{justify-content:center}
@@ -155,12 +165,14 @@ html[dir=ltr] .bar i b{transform-origin:left}
 <section id="story" aria-label="Features story">
   <div class="stage" id="stage">
     <div class="bar" id="bar"></div>
+    <div class="shadow" id="shd"></div>
     <div class="gl" id="gl">
       <img src="side.webp" alt="" data-v="side">
       <img src="front_blue.webp" alt="" data-v="blue">
       <img src="front_clear.webp" alt="" data-v="clear">
       <img src="front_brown.webp" alt="" data-v="brown">
       <img src="tq.webp" alt="" data-v="tq">
+      <span class="sweep" id="sweep"></span>
       <span class="hotspot" id="hot"></span>
     </div>
     <div class="panels">
@@ -456,74 +468,93 @@ function pickColor(c){
 }
 sw.addEventListener('click',e=>{const b=e.target.closest('button');if(b)pickColor(b.dataset.c)});
 
-/* scroll story keyframes: x (vw-ish fraction of stage width), y, rotate, scale, image, glow x */
+/* ===== scroll story ===== */
 const K=[
- {v:'side', x:-.2, y:0, r:-4, s:1,   gx:30},
- {v:'blue', x:.2,  y:0, r:0,  s:1,   gx:70},
- {v:'clear',x:.2,  y:0, r:0,  s:1,   gx:70},
- {v:'brown',x:.2,  y:0, r:0,  s:1,   gx:70},
- {v:'brown',x:0,y:0,r:0, s:1.9, gx:30, hot:1},
- {v:'side', x:.2,  y:0, r:5,  s:1.05,gx:70},
- {v:'tq',   x:-.2, y:0, r:-3, s:1,   gx:30},
+ {v:'side', x:-.21,y:0,  r:-3,ry:-8, s:1,   gx:30},
+ {v:'blue', x:.2,  y:0,  r:0, ry:6,  s:1,   gx:70},
+ {v:'clear',x:.2,  y:0,  r:0, ry:-6, s:1,   gx:70},
+ {v:'brown',x:.2,  y:0,  r:0, ry:6,  s:1,   gx:70},
+ {v:'brown',x:0,   y:0,  r:0, ry:0,  s:2.2, gx:65, hot:1},
+ {v:'side', x:.21, y:0,  r:4, ry:10, s:1.04,gx:70},
+ {v:'tq',   x:-.21,y:0,  r:-2,ry:-10,s:1.05,gx:30},
 ];
-const N=K.length;
-const story=document.getElementById('story');story.style.setProperty('--steps',N+1);
-const gl=document.getElementById('gl'),imgs=[...gl.querySelectorAll('img')],hot=document.getElementById('hot');
+const N=K.length,LENS=['blue','clear','brown'];
+const story=document.getElementById('story');story.style.setProperty('--steps',N+1.2);
+const gl=document.getElementById('gl'),imgs=[...gl.querySelectorAll('img')],hot=document.getElementById('hot'),shd=document.getElementById('shd'),sweep=document.getElementById('sweep');
 const pns=[...document.querySelectorAll('.pn')],stage=document.getElementById('stage');
 const bar=document.getElementById('bar');bar.innerHTML=K.map(()=>'<i><b></b></i>').join('');const bars=[...bar.querySelectorAll('b')];
 const dots=[...document.querySelectorAll('#dots span')];
+sweep.style.setProperty('--lm','url(front_blue.webp)');
 const panelFor=i=>i>=1&&i<=3?1:i;
-const ease=t=>t<.5?2*t*t:1-(-2*t+2)**2/2;
+const ease=t=>t<.5?4*t*t*t:1-(-2*t+2)**3/2; // easeInOutCubic
+const clamp=(v,a=0,b=1)=>Math.min(Math.max(v,a),b);
 const lerp=(a,b,t)=>a+(b-a)*t;
 const mob=()=>innerWidth<=860;
-let ticking=false;
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let sp=0,target=0,lastPanel=-1;
 
-function render(){
-  ticking=false;
-  const r=story.getBoundingClientRect(),H=innerHeight,W=innerWidth;
-  const total=story.offsetHeight-H;
-  let p=Math.min(Math.max(-r.top/total,0),.9999)*N; // 0..N
-  const i=Math.floor(p),f=p-i;
-  // hold each step for 55%, transition in last 45%
-  const tt=ease(Math.min(Math.max((f-.55)/.45,0),1));
-  const A=K[i],B=K[Math.min(i+1,N-1)];
+function targetP(){const r=story.getBoundingClientRect(),total=story.offsetHeight-innerHeight;return clamp(-r.top/total,0,.9999)*N}
+function pose(k,W,H,gw,gh,dir){
+  if(k.hot){const sc=mob()?1.6:k.s,cx=(mob()?.4:.64)*W,cy=(mob()?.3:.42)*H,gy0=mob()?.33*H:.5*H;
+    return [cx-W/2-sc*(.0433-.5)*gw, cy-gy0-sc*(.133-.5)*gh, 0,0, sc];}
+  return [k.x*W*(mob()?0:1)*dir, k.y*H, k.r*dir, k.ry*dir, k.s];
+}
+function draw(now){
+  const W=innerWidth,H=innerHeight,gw=gl.offsetWidth,gh=gl.offsetHeight;
   const dir=document.documentElement.dir==='rtl'?-1:1;
-  const xs=mob()?0:1;
-  const gw=gl.offsetWidth,gh=gl.offsetHeight,gy0=mob()?.32*H:.5*H;
-  const pos=k=>{ // returns [x,y,rot,scale] in px for keyframe k
-    if(k.hot){const sc=mob()?1.5:k.s,cx=(mob()?.42:.64)*W,cy=(mob()?.3:.42)*H;
-      return [cx-W/2-sc*(.06-.5)*gw, cy-gy0-sc*(.29-.5)*gh, 0, sc];}
-    return [k.x*W*xs*dir, k.y*H, k.r*dir, k.s];
-  };
-  const pa=pos(A),pb=pos(B);
-  const x=lerp(pa[0],pb[0],tt),y=lerp(pa[1],pb[1],tt),rot=lerp(pa[2],pb[2],tt),sc=lerp(pa[3],pb[3],tt);
-  gl.style.transform=`translate(${x}px,${y}px) rotate(${rot}deg) scale(${sc})`;
-  // images: lens steps wipe down, others crossfade
-  const lensSwap=A.v!==B.v&&['blue','clear','brown'].includes(A.v)&&['blue','clear','brown'].includes(B.v);
+  const p=sp,i=Math.floor(p),f=p-i;
+  const raw=clamp((f-.5)/.5),tt=ease(raw);           // hold 50%, move 50%
+  const A=K[i],B=K[Math.min(i+1,N-1)];
+  const pa=pose(A,W,H,gw,gh,dir),pb=pose(B,W,H,gw,gh,dir);
+  const swing=Math.sin(Math.PI*raw);                  // 0→1→0 during move
+  const idle=RM?0:Math.sin(now/900)*(1-swing);
+  const x=lerp(pa[0],pb[0],tt), y=lerp(pa[1],pb[1],tt)-swing*24+idle*6;
+  const rz=lerp(pa[2],pb[2],tt)+idle*.6, ry=lerp(pa[3],pb[3],tt)+swing*14*dir, sc=lerp(pa[4],pb[4],tt);
+  const hotStep=A.hot||B.hot, rx=hotStep?0:-swing*6;
+  gl.style.transform=`translate3d(${x}px,${y}px,0) rotateX(${rx}deg) rotateY(${ry}deg) rotate(${rz}deg) scale(${sc})`;
+  shd.style.transform=`translate(${x}px,${y+swing*24+gh*.34*sc}px) scale(${sc*(1-swing*.15)},1)`;
+  shd.style.opacity=hotStep?Math.max(0,1-(A.hot?1-tt:tt)*2):(.85-swing*.3);
+  // images
+  const lensSwap=A.v!==B.v&&LENS.includes(A.v)&&LENS.includes(B.v);
   imgs.forEach(im=>{
-    const v=im.dataset.v;let o=0,clip='none';
+    const v=im.dataset.v;let o=0,bl=0,s2=1,mask='none';
     if(v===A.v&&v===B.v)o=1;
-    else if(v===A.v)o=lensSwap?1:1-tt;
-    else if(v===B.v){o=lensSwap?(tt>0?1:0):tt;if(lensSwap)clip=`inset(0 0 ${(1-tt)*100}% 0)`;}
-    im.style.opacity=o;im.style.clipPath=clip;im.style.zIndex=v===B.v?2:1;
+    else if(v===A.v){o=lensSwap?1:1-tt;bl=lensSwap?0:tt*6;s2=lensSwap?1:1-tt*.05}
+    else if(v===B.v){
+      if(lensSwap){o=raw>0?1:0;const e=tt*130-15;mask=`linear-gradient(to bottom,#000 ${e-12}%,transparent ${e+12}%)`}
+      else{o=tt;bl=(1-tt)*6;s2=.95+tt*.05}
+    }
+    im.style.opacity=o;im.style.zIndex=v===B.v?2:1;
+    im.style.filter=bl>.1?`blur(${bl}px) drop-shadow(0 50px 45px rgba(0,0,0,.85))`:'';
+    im.style.transform=s2!==1?`scale(${s2})`:'';
+    im.style.webkitMaskImage=im.style.maskImage=mask;
   });
-  hot.style.opacity=(i===4&&tt<.5)||(i===3&&tt>.6)?1:0;
+  // lens light sweep while lens changes
+  const sw=lensSwap?Math.sin(Math.PI*raw):0;
+  sweep.style.opacity=sw;sweep.style.backgroundPosition=`${100-raw*100}% 0`;
+  // hotspot
+  hot.style.opacity=(A.hot&&raw<.35)||(B.hot&&raw>.75)?1:0;
   // panels
-  const cur=tt>.5?Math.min(i+1,N-1):i;
-  pns.forEach(pn=>pn.classList.toggle('on',+pn.dataset.step===panelFor(cur)));
+  const cur=raw>.5?Math.min(i+1,N-1):i,pf=panelFor(cur);
+  if(pf!==lastPanel){pns.forEach(pn=>pn.classList.toggle('on',+pn.dataset.step===pf));lastPanel=pf}
   const lensNow=K[cur].v;dots.forEach(d=>d.classList.toggle('on',d.dataset.c===lensNow));
-  bars.forEach((b,k)=>b.style.transform=`scaleX(${Math.min(Math.max(p-k,0),1)})`);
+  bars.forEach((b,k)=>b.style.transform=`scaleX(${clamp(p-k)})`);
   const gx=lerp(A.gx,B.gx,tt);stage.style.setProperty('--gx',(dir<0?100-gx:gx)+'%');
-
-  // hero glasses rotate on scroll out
-  const hy=Math.min(scrollY/H,1);
+}
+function loop(now){
+  target=targetP();
+  sp=RM?target:sp+(target-sp)*.09;
+  if(Math.abs(target-sp)<.0005)sp=target;
+  draw(now);
+  const H=innerHeight,hy=Math.min(scrollY/H,1),dir=document.documentElement.dir==='rtl'?-1:1;
   heroG.style.transform=`translateY(${hy*60}px) rotate(${hy*-8*dir}deg) scale(${1-hy*.15})`;
   hdr.classList.toggle('solid',scrollY>30);
   mbar.classList.toggle('show',scrollY>H*.6);
+  requestAnimationFrame(loop);
 }
-function onScroll(){if(!ticking){ticking=true;requestAnimationFrame(render)}}
+function onScroll(){}
 const heroG=document.getElementById('heroG'),hdr=document.getElementById('hdr'),mbar=document.getElementById('mbar');
-addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);
+requestAnimationFrame(loop);
 
 /* hero mouse parallax */
 const himg=document.querySelector('.hero-img');

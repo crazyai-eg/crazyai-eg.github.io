@@ -226,10 +226,9 @@ html[dir=ltr] .bar i b{transform-origin:left}
 <section class="sec" id="video" style="padding-bottom:40px">
   <div class="wrap">
     <div class="sh"><h2 data-i="vH">شوفها <em>في الفيديو</em></h2><p data-i="vP">دقيقة واحدة تعرفك كل حاجة النضارة بتعملها.</p></div>
-    <div class="vid" id="vidBox">
-      <video id="promo" src="promo.mp4" poster="promo_poster.webp" muted loop playsinline preload="metadata"></video>
-      <button class="snd" id="snd" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path id="sndW" d="M23 9l-6 6M17 9l6 6"/></svg><span data-i="sndOn">شغّل الصوت</span></button>
-    </div>
+    <div class="vid"><video src="promo.mp4" poster="promo_poster.webp" muted loop playsinline preload="metadata"></video><button class="snd" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path class="sw" d="M23 9l-6 6M17 9l6 6"/></svg><span data-i="sndOn">شغّل الصوت</span></button></div>
+    <div class="sh" style="margin-top:70px"><h2 data-i="v2H">التطبيق <em>والترجمة</em></h2><p data-i="v2P">شوف نقل الصور، والترجمة في المكالمات والكلام، والأسئلة الذكية على الموبايل.</p></div>
+    <div class="vid"><video src="promo2.mp4" poster="promo2_poster.webp" muted loop playsinline preload="none"></video><button class="snd" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path class="sw" d="M23 9l-6 6M17 9l6 6"/></svg><span data-i="sndOn">شغّل الصوت</span></button></div>
   </div>
 </section>
 
@@ -563,7 +562,7 @@ spH:'Specs <em>in numbers</em>',sp1:'Camera',sp2:'Full charge',sp3v:'1–3 days'
 d1:'Frame width',d1v:'14 cm',d2:'Frame height',d2v:'5.1 cm',d3:'Lens width',d3v:'5.2 cm',d4:'Lens height',d4v:'4.7 cm',d5:'Bridge',d5v:'2 cm',d6:'Temple length',d6v:'14 cm',
 gaH:'See it <em>in real life</em>',gaP:'Swipe to see every detail.',
 g1:'Smart assistant: ask anything',g2:'Hi-Fi sound with open ears',g3:'Translation for calls and face-to-face',g4:'Easy to use: everything on two buttons',g5:'Reminders, flexible temples and a comfy fit',g6:'Detailed sizes',
-vH:'See it <em>in action</em>',vP:'One minute to see everything the glasses can do.',sndOn:'Sound on',sndOff:'Mute',
+vH:'See it <em>in action</em>',vP:'One minute to see everything the glasses can do.',v2H:'The app <em>and translation</em>',v2P:'See photo transfer, call and conversation translation, and smart Q&A on the phone.',sndOn:'Sound on',sndOff:'Mute',
 r1k:'Smart assistant',r1h:'Ask anything… <em>with your voice</em>',r1p:'No phone needed: ask about the weather, get outfit ideas for a trip, or look at something and ask what it is.',r1a:'Smart voice search',r1b:'Offline voice commands',r1c:'AI recognition of what is in front of you',
 r2k:'Audio',r2h:'<em>Hi-Fi</em> sound, open ears',r2p:'Enjoy music and podcasts while still hearing the world around you, on the street or on your bike.',r2a:'Speakers aimed at your ears',r2b:'No sound leakage: your calls stay private',r2c:'Touch music control',
 r3k:'Translation',r3h:'Speak <em>any language</em>',r3p:'4 translation modes: simultaneous, face-to-face conversation, photo, and voice and video calls.',r3a:'Arabic, English, French, German, Spanish and more',r3b:'Call translation in the Genimiro app',r3c:'Great for travel and work',
@@ -703,13 +702,16 @@ document.querySelector('.hero').addEventListener('mousemove',e=>{
   himg.style.transform=`perspective(900px) rotateY(${dx*14}deg) rotateX(${-dy*10}deg)`;
 });
 
-/* video: autoplay muted in view, sound toggle */
-const promo=document.getElementById('promo'),vidBox=document.getElementById('vidBox'),snd=document.getElementById('snd');
-const vio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){vidBox.classList.add('in');promo.play().catch(()=>{})}else promo.pause()}),{threshold:.35});
-vio.observe(vidBox);
-snd.addEventListener('click',()=>{promo.muted=!promo.muted;if(!promo.muted)promo.play().catch(()=>{});
-  document.getElementById('sndW').setAttribute('d',promo.muted?'M23 9l-6 6M17 9l6 6':'M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14');
-  const sp=snd.querySelector('span');sp.dataset.i=promo.muted?'sndOn':'sndOff';sp.textContent=promo.muted?(lang==='ar'?'شغّل الصوت':'Sound on'):(lang==='ar'?'اكتم الصوت':'Mute')});
+/* videos: autoplay muted in view, one sound toggle each */
+document.querySelectorAll('.vid').forEach(box=>{
+  const v=box.querySelector('video'),btn=box.querySelector('.snd'),sp=btn.querySelector('span'),w=btn.querySelector('.sw');
+  new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){box.classList.add('in');v.play().catch(()=>{})}else v.pause()}),{threshold:.35}).observe(box);
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('.vid video').forEach(o=>{if(o!==v&&!o.muted){o.muted=true;const b2=o.parentElement.querySelector('.snd');b2.querySelector('.sw').setAttribute('d','M23 9l-6 6M17 9l6 6');b2.querySelector('span').textContent=lang==='ar'?'شغّل الصوت':'Sound on'}});
+    v.muted=!v.muted;if(!v.muted)v.play().catch(()=>{});
+    w.setAttribute('d',v.muted?'M23 9l-6 6M17 9l6 6':'M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14');
+    sp.textContent=v.muted?(lang==='ar'?'شغّل الصوت':'Sound on'):(lang==='ar'?'اكتم الصوت':'Mute')});
+});
 /* showcase rows reveal */
 const rows=[...document.querySelectorAll('.row')];
 const rio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rio.unobserve(e.target)}}),{threshold:.25});
